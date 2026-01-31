@@ -142,6 +142,8 @@ body {
   align-items: center;
   margin-top: -2px;
   margin-bottom: 19px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .swipe-hint {
@@ -158,6 +160,22 @@ body {
 
 .swipe-hint-right {
   text-align: right;
+}
+
+@media (max-width: 480px) {
+  .swipe-hint-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .swipe-hint {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    text-align: center;
+  }
 }
 
 .cat-card {
