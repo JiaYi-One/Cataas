@@ -1,0 +1,174 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cat Preferences";
+}
+
+<div class="page">
+    <div class="cat-panel">
+        <h1 class="title">Paws &amp; Preferences</h1>
+
+        @if (!Model.IsComplete && Model.CurrentCat != null)
+        {
+            <div class="progress">
+                <span class="progress-label">@Model.CurrentNumber / @Model.TotalCats</span>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:@((Model.CurrentNumber * 100) / Model.TotalCats)%"></div>
+                </div>
+            </div>
+            <div class="swipe-hint-row">
+                <span class="swipe-hint swipe-hint-left">&larr; Swipe left to dislike</span>
+                <span class="swipe-hint swipe-hint-right">Swipe right to like &rarr;</span>
+            </div>
+
+            <div class="cat-card swipe-card">
+                <div class="cat-image-frame">
+                    <img src="@Model.CurrentCat.ImageUrl" alt="Cat" class="cat-image" draggable="false" />
+                </div>
+            </div>
+
+            <form method="post" class="swipe-form">
+                <input type="hidden" name="catId" value="@Model.CurrentCat.Id" />
+                <input type="hidden" name="nextIndex" value="@(Model.Index + 1)" />
+                <input type="hidden" name="preference" id="preference-input" value="" />
+                <input type="hidden" name="LikedIds" id="likedIds-input" value="@Model.LikedIds" />
+            </form>
+        }
+        else
+        {
+            <div class="summary">
+                <h2>All done!</h2>
+                <p>
+                    You liked <strong>@Model.LikedCats.Count</strong> of <strong>@Model.TotalCats</strong> cats.
+                </p>
+
+                @if (Model.LikedCats.Any())
+                {
+                    <div class="summary-grid">
+                        @foreach (var cat in Model.LikedCats)
+                        {
+                            <div class="summary-card">
+                                <div class="summary-image-frame">
+                                    <img src="@cat.ImageUrl"  class="summary-image" />
+                                </div>
+                               
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="no-likes-text">You didn’t like any of the cats this time. Want to try again?</p>
+                }
+
+                <div class="summary-actions">
+                    <button type="button" class="start-over-btn" onclick="window.location.href='/'">Start over</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const card = document.querySelector('.swipe-card');
+            const form = document.querySelector('.swipe-form');
+            const prefInput = document.getElementById('preference-input');
+
+            if (!card || !form || !prefInput) {
+                return;
+            }
+
+            window.setPreferenceAndSubmit = function (value) {
+                prefInput.value = value;
+                form.submit();
+            };
+
+            let startX = 0;
+            let currentX = 0;
+            let isDragging = false;
+
+            // How far the user must drag (in px) before it counts as a swipe.
+            // Slightly lower than the original, but not too sensitive.
+            const threshold = 25;
+            const maxRotation = 12;
+
+            function handleStart(clientX) {
+                isDragging = true;
+                startX = clientX;
+                currentX = clientX;
+                card.style.transition = 'none';
+            }
+
+            function handleMove(clientX) {
+                if (!isDragging) return;
+                currentX = clientX;
+                const deltaX = currentX - startX;
+
+                const rotation = (deltaX / window.innerWidth) * maxRotation;
+                card.style.transform = `translateX(${deltaX}px) rotate(${rotation}deg)`;
+            }
+
+            function handleEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+
+                const deltaX = currentX - startX;
+                card.style.transition = 'transform 0.2s ease-out';
+
+                if (Math.abs(deltaX) > threshold) {
+                    const direction = deltaX > 0 ? 'Like' : 'Dislike';
+                    const offscreenX = deltaX > 0 ? window.innerWidth : -window.innerWidth;
+                    const rotation = (deltaX > 0 ? 1 : -1) * maxRotation;
+
+                    card.style.transform = `translateX(${offscreenX}px) rotate(${rotation}deg)`;
+
+                    setTimeout(function () {
+                        window.setPreferenceAndSubmit(direction);
+                    }, 160);
+                } else {
+                    card.style.transform = 'translateX(0) rotate(0)';
+                }
+            }
+
+            // Touch events (mobile)
+            card.addEventListener('touchstart', function (e) {
+                const touch = e.touches[0];
+                handleStart(touch.clientX);
+            }, { passive: true });
+
+            card.addEventListener('touchmove', function (e) {
+                const touch = e.touches[0];
+                handleMove(touch.clientX);
+            }, { passive: true });
+
+            card.addEventListener('touchend', function () {
+                handleEnd();
+            });
+
+            // Mouse events (desktop)
+            card.addEventListener('mousedown', function (e) {
+                handleStart(e.clientX);
+            });
+
+            window.addEventListener('mousemove', function (e) {
+                if (!isDragging) return;
+                handleMove(e.clientX);
+            });
+
+            window.addEventListener('mouseup', function () {
+                if (!isDragging) return;
+                handleEnd();
+            });
+
+            card.addEventListener('mouseleave', function () {
+                if (!isDragging) return;
+                handleEnd();
+            });
+
+        })();
+    </script>
+}
+
+

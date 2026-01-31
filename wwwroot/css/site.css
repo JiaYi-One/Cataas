@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.top-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  text-decoration: none;
+}
+
+.nav-brand:hover {
+  color: #374151;
+}
+
+.nav-links {
+  /* display: flex; */
+  gap: 24px;
+}
+
+.nav-link {
+  color: #4b5563;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: #111827;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.page {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: #ffffff;
+}
+
+.cat-panel {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  padding: 32px 36px 36px;
+  position: relative;
+  border: 1px solid #e5e7eb;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 0.01em;
+}
+
+.progress {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: #111827;
+  transition: width 0.25s ease-out;
+}
+
+.progress-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  white-space: nowrap;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 2px 8px;
+  line-height: 1;
+}
+
+.swipe-hint-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -2px;
+  margin-bottom: 19px;
+}
+
+.swipe-hint {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #9ca3af;
+  white-space: nowrap;
+}
+
+.swipe-hint-left {
+  text-align: left;
+}
+
+.swipe-hint-right {
+  text-align: right;
+}
+
+.cat-card {
+  position: relative;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  padding: 20px;
+  background: #f9fafb;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  touch-action: pan-y;
+}
+
+.swipe-card {
+  will-change: transform;
+}
+
+.cat-image-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f3f4f6;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.cat-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.cat-card h2 {
+  margin-top: 13px;
+  margin-bottom: 3px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cat-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+
+.summary {
+  text-align: center;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.summary-card {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 16px;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+}
+
+.summary-image-frame {
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: #f3f4f6;
+}
+
+.summary-image {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.summary-card h3 {
+  font-size: 14px;
+  margin: 0 0 2px;
+}
+
+.summary-card p {
+  font-size: 12px;
+  margin: 0;
+  color: #6b7280;
+}
+
+.summary-actions {
+  margin-top: 24px;
+}
+
+.start-over-btn {
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.start-over-btn:hover {
+  background: #1f2937;
+}
+
+.no-likes-text {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #6b7280;
+}
+
+@media (min-width: 768px) {
+  .cat-panel {
+    max-width: 560px;
+  }
+
+  .cat-image {
+    aspect-ratio: 4 / 5;
+  }
+}
